@@ -97,3 +97,460 @@ body {
   background-color: var(--ink);
   color: var(--canvas);
 }
+
+.group-title {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 18px 0 8px;
+}
+
+.dial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.timer-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 12px;
+  border: 3px solid var(--ink);
+  background-color: var(--canvas);
+}
+
+.dial-red {
+  background-color: var(--red);
+  color: var(--canvas);
+}
+
+.dial-blue {
+  background-color: var(--blue);
+  color: var(--canvas);
+}
+
+.dial-yellow {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+.dial-label {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.dial-face {
+  position: relative;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dial-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dial-ring-track {
+  fill: none;
+  stroke: rgba(20, 19, 15, 0.18);
+  stroke-width: 8;
+}
+
+.dial-ring-fill {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-linecap: butt;
+  transition: stroke-dashoffset 250ms linear;
+}
+
+.dial-yellow .dial-ring-track {
+  stroke: rgba(20, 19, 15, 0.2);
+}
+
+.dial-digits {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial-done-mark {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  bottom: 8px;
+  background-color: var(--ink);
+}
+
+.dial-yellow .dial-done-mark {
+  background-color: var(--red);
+}
+
+.dial-status-done .dial-digits {
+  opacity: 0.85;
+}
+
+@keyframes dial-burst {
+  0% {
+    box-shadow: 0 0 0 0 var(--ink);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(20, 19, 15, 0);
+  }
+}
+
+.dial-burst {
+  animation: dial-burst 700ms ease-out 3;
+}
+
+.timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ctl {
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.add-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+  border: 3px dashed var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.add-timer-plus {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--ink);
+}
+
+.add-timer-plus::before,
+.add-timer-plus::after {
+  content: '';
+  position: absolute;
+  background-color: var(--canvas);
+}
+
+.add-timer-plus::before {
+  top: 50%;
+  left: 25%;
+  width: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+}
+
+.add-timer-plus::after {
+  left: 50%;
+  top: 25%;
+  height: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+}
+
+.add-timer-text {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.add-timer-sheet {
+  margin-top: 18px;
+  padding: 16px;
+  border: 3px solid var(--ink);
+  background-color: var(--canvas);
+}
+
+.sheet-title {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.name-input,
+.minutes-input,
+.seconds-input,
+.interval-work,
+.interval-rest,
+.interval-rounds {
+  border: 2px solid var(--ink);
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 16px;
+  padding: 8px 10px;
+}
+
+.duration-input {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sheet-confirm,
+.sheet-cancel,
+.interval-start,
+.plus-button,
+.restore-button {
+  border: 3px solid var(--ink);
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.sheet-confirm,
+.interval-start,
+.plus-button {
+  background-color: var(--ink);
+  color: var(--canvas);
+}
+
+.sheet-cancel,
+.restore-button {
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preset-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border: 3px solid var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
+  min-width: 92px;
+}
+
+.preset-red {
+  background-color: var(--red);
+  color: var(--canvas);
+}
+
+.preset-blue {
+  background-color: var(--blue);
+  color: var(--canvas);
+}
+
+.preset-yellow {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+.preset-chip-label {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.preset-chip-time {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.interval-builder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.interval-start {
+  grid-column: 1 / -1;
+}
+
+.round-indicator {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 3px solid var(--ink);
+  padding: 12px 16px;
+}
+
+.round-work {
+  background-color: var(--red);
+  color: var(--canvas);
+}
+
+.round-rest {
+  background-color: var(--blue);
+  color: var(--canvas);
+}
+
+.round-warmup,
+.round-cooldown {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+.round-phase {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.round-count {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.panel {
+  border: 3px solid var(--ink);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.panel-heading {
+  display: block;
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.panel-body {
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--paperline);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 3px solid var(--ink);
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.switch-on {
+  background-color: var(--blue);
+  color: var(--canvas);
+}
+
+.switch-knob {
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+}
+
+.plus-active {
+  display: inline-block;
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 3px solid var(--ink);
+  padding: 8px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial-ring-fill {
+    transition: none;
+  }
+  .dial-burst {
+    animation: none;
+  }
+}
