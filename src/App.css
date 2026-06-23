@@ -1,0 +1,99 @@
+:root {
+  --canvas: #f3efe6;
+  --ink: #14130f;
+  --red: #d4322a;
+  --blue: #2c4a9e;
+  --yellow: #f0b429;
+  --paperline: #d9d3c5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--canvas);
+}
+
+.app-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 20px 18px 14px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.app-name {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.app-tagline {
+  font-size: 13px;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  padding: 18px;
+}
+
+.screen-title {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 12px;
+}
+
+.screen-empty,
+.screen-note {
+  font-size: 15px;
+  opacity: 0.7;
+  margin: 6px 0;
+}
+
+.tab-bar {
+  display: flex;
+  border-top: 3px solid var(--ink);
+}
+
+.tab {
+  flex: 1 1 0;
+  padding: 14px 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.tab-active {
+  background-color: var(--ink);
+  color: var(--canvas);
+}
