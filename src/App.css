@@ -956,6 +956,58 @@ body {
   padding: 9px 15px;
 }
 
+.plus-note {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.ad-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  min-height: 64px;
+  background-color: var(--canvas);
+  border: var(--rule) solid var(--ink);
+  box-shadow: var(--shadow-ambient);
+}
+
+.ad-slot-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ad-slot-tag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--blue);
+}
+
+.ad-slot-body {
+  font-size: 13px;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.ad-slot-remove {
+  border: var(--rule) solid var(--ink);
+  background-color: var(--ink);
+  color: var(--canvas);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
 @media (max-width: 360px) {
   .dial-grid {
     grid-template-columns: 1fr;

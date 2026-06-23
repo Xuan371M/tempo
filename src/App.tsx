@@ -10,6 +10,7 @@ import { useTimers } from './state/useTimers'
 import { usePresets } from './state/usePresets'
 import { useSettings } from './state/useSettings'
 import { useAlarms } from './state/useAlarms'
+import AdSlot from './components/AdSlot'
 
 type Tab = 'timers' | 'presets' | 'settings'
 
@@ -49,6 +50,9 @@ export default function App() {
           <PresetsScreen presetsState={presetsState} timersState={timersState} now={now} />
         ) : null}
         {tab === 'settings' ? <SettingsScreen settingsState={settingsState} /> : null}
+        {tab !== 'settings' ? (
+          <AdSlot unlocked={settingsState.settings.unlocked} onRemoveAds={() => setTab('settings')} />
+        ) : null}
       </main>
 
       <nav className="tab-bar">

@@ -73,3 +73,11 @@ export const NO_ACCOUNT_NOTE = 'No account and no sign in.'
 export const TOGGLE_ON = 'On'
 
 export const TOGGLE_OFF = 'Off'
+
+export const SETTINGS_PLUS_UNAVAILABLE = 'The store is not available right now. Try again in a moment.'
+
+export const AD_SLOT_LABEL = 'advertisement'
+
+export const AD_SLOT_BODY = 'Reserved space'
+
+export const AD_SLOT_REMOVE = 'Remove ads'

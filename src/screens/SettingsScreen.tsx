@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { SettingsState } from '../state/useSettings'
 import {
   FOREGROUND_NOTE,
@@ -9,6 +10,7 @@ import {
   SETTINGS_PLUS_BODY,
   SETTINGS_PLUS_BUTTON,
   SETTINGS_PLUS_TITLE,
+  SETTINGS_PLUS_UNAVAILABLE,
   SETTINGS_RESTORE_BUTTON,
   SETTINGS_SOUND,
   SETTINGS_TITLE,
@@ -48,6 +50,25 @@ function ToggleRow({ label, value, onToggle }: ToggleRowProps) {
 
 export default function SettingsScreen({ settingsState }: SettingsScreenProps) {
   const { settings } = settingsState
+  const [plusMessage, setPlusMessage] = useState('')
+
+  function handleUnlock() {
+    setPlusMessage('')
+    void settingsState.unlockPlus().then((result) => {
+      if (result !== 'granted') {
+        setPlusMessage(SETTINGS_PLUS_UNAVAILABLE)
+      }
+    })
+  }
+
+  function handleRestore() {
+    setPlusMessage('')
+    void settingsState.restorePurchase().then((result) => {
+      if (result !== 'granted') {
+        setPlusMessage(SETTINGS_PLUS_UNAVAILABLE)
+      }
+    })
+  }
 
   return (
     <section className="screen screen-settings">
@@ -70,21 +91,18 @@ export default function SettingsScreen({ settingsState }: SettingsScreenProps) {
       <div className="panel panel-plus">
         <span className="panel-heading">{SETTINGS_PLUS_TITLE}</span>
         <p className="panel-body">{SETTINGS_PLUS_BODY}</p>
+        {plusMessage.length > 0 ? <p className="panel-body plus-note">{plusMessage}</p> : null}
         {settings.unlocked ? (
           <span className="plus-active">{SETTINGS_PLUS_ACTIVE}</span>
         ) : (
-          <button
-            type="button"
-            className="plus-button"
-            onClick={() => settingsState.setUnlocked(true)}
-          >
+          <button type="button" className="plus-button" onClick={handleUnlock}>
             {SETTINGS_PLUS_BUTTON}
           </button>
         )}
       </div>
 
       <div className="panel panel-restore">
-        <button type="button" className="restore-button" onClick={() => settingsState.setUnlocked(true)}>
+        <button type="button" className="restore-button" onClick={handleRestore}>
           {SETTINGS_RESTORE_BUTTON}
         </button>
       </div>

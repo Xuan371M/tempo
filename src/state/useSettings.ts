@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { activeStore, readJson, writeJson, type Store } from './store'
+import { requestPlus, restorePlus, type UnlockResult } from '../purchase/purchase'
 
 export const SETTINGS_KEY = 'tempo.settings'
 
@@ -46,6 +47,8 @@ export type SettingsState = {
   toggleSound: () => void
   toggleVibrate: () => void
   toggleKeepAwake: () => void
+  unlockPlus: () => Promise<UnlockResult>
+  restorePurchase: () => Promise<UnlockResult>
 }
 
 export type UseSettingsOptions = {
@@ -112,6 +115,22 @@ export function useSettings(options: UseSettingsOptions = {}): SettingsState {
     persist((current) => ({ ...current, keepAwake: !current.keepAwake }))
   }, [persist])
 
+  const unlockPlus = useCallback(async (): Promise<UnlockResult> => {
+    const result = await requestPlus()
+    if (result === 'granted') {
+      persist((current) => ({ ...current, unlocked: true }))
+    }
+    return result
+  }, [persist])
+
+  const restorePurchase = useCallback(async (): Promise<UnlockResult> => {
+    const result = await restorePlus()
+    if (result === 'granted') {
+      persist((current) => ({ ...current, unlocked: true }))
+    }
+    return result
+  }, [persist])
+
   return {
     ready: true,
     settings,
@@ -122,5 +141,7 @@ export function useSettings(options: UseSettingsOptions = {}): SettingsState {
     toggleSound,
     toggleVibrate,
     toggleKeepAwake,
+    unlockPlus,
+    restorePurchase,
   }
 }

@@ -79,6 +79,27 @@ describe('useSettings', () => {
     expect(latest?.settings.unlocked).toBe(true)
   })
 
+  it('unlocks and persists through the purchase facade off device', async () => {
+    mount()
+    expect(latest?.settings.unlocked).toBe(false)
+    await act(async () => {
+      const result = await latest?.unlockPlus()
+      expect(result).toBe('granted')
+    })
+    expect(latest?.settings.unlocked).toBe(true)
+    const parsed = JSON.parse(store.getItem(SETTINGS_KEY) as string)
+    expect(parsed.unlocked).toBe(true)
+  })
+
+  it('restores and persists through the purchase facade off device', async () => {
+    mount()
+    await act(async () => {
+      const result = await latest?.restorePurchase()
+      expect(result).toBe('granted')
+    })
+    expect(latest?.settings.unlocked).toBe(true)
+  })
+
   it('rehydrates persisted settings on mount', () => {
     store.setItem(
       SETTINGS_KEY,

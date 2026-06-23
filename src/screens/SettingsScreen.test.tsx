@@ -53,6 +53,12 @@ function render() {
   })
 }
 
+async function settle() {
+  await act(async () => {
+    await Promise.resolve()
+  })
+}
+
 function clickSwitch(label: string) {
   const node = Array.from(container.querySelectorAll('button')).find(
     (item) => item.getAttribute('aria-label') === label,
@@ -88,9 +94,20 @@ describe('SettingsScreen', () => {
     expect(container.textContent).toContain('No account')
   })
 
-  it('marks Plus active after unlocking', () => {
+  it('marks Plus active after unlocking', async () => {
     render()
+    expect(latest?.settings.unlocked).toBe(false)
     clickButton('.plus-button')
+    await settle()
+    expect(latest?.settings.unlocked).toBe(true)
+    expect(container.querySelector('.plus-active')).not.toBeNull()
+  })
+
+  it('marks Plus active after restoring', async () => {
+    render()
+    expect(latest?.settings.unlocked).toBe(false)
+    clickButton('.restore-button')
+    await settle()
     expect(latest?.settings.unlocked).toBe(true)
     expect(container.querySelector('.plus-active')).not.toBeNull()
   })
