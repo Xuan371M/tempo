@@ -5,6 +5,9 @@
   --blue: #2c4a9e;
   --yellow: #f0b429;
   --paperline: #d9d3c5;
+  --rule: 3px;
+  --rule-thick: 5px;
+  --shadow-ambient: 0 2px 0 rgba(20, 19, 15, 0.08);
 }
 
 * {
@@ -20,7 +23,8 @@ body {
 body {
   background-color: var(--canvas);
   color: var(--ink);
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
 }
 
 .app {
@@ -28,69 +32,181 @@ body {
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
+  max-width: 640px;
+  margin: 0 auto;
   background-color: var(--canvas);
+  position: relative;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 640px;
+  border-left: var(--rule) solid var(--ink);
+  border-right: var(--rule) solid var(--ink);
+  pointer-events: none;
+  z-index: 5;
 }
 
 .app-bar {
+  position: relative;
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 20px 16px;
+  border-bottom: var(--rule-thick) solid var(--ink);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
   gap: 12px;
-  padding: 20px 18px 14px;
-  border-bottom: 3px solid var(--ink);
+}
+
+.wordmark-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mark-circle,
+.mark-triangle,
+.mark-square {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.mark-circle {
+  border-radius: 50%;
+  background-color: var(--yellow);
+}
+
+.mark-triangle {
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 16px solid var(--red);
+}
+
+.mark-square {
+  background-color: var(--blue);
 }
 
 .app-name {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 28px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 0.9;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .app-tagline {
   font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
   color: var(--ink);
-  opacity: 0.7;
+  opacity: 0.62;
+  padding-left: 67px;
 }
 
 .app-main {
   flex: 1 1 auto;
-  padding: 18px;
+  padding: 22px 20px 28px;
 }
 
 .screen-title {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 0.95;
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin: 0 0 12px;
+  margin: 0 0 4px;
+}
+
+.screen-title::after {
+  content: '';
+  display: block;
+  width: 46px;
+  height: var(--rule-thick);
+  margin-top: 8px;
+  background-color: var(--red);
+}
+
+.screen-presets .screen-title::after {
+  background-color: var(--blue);
+}
+
+.screen-settings .screen-title::after {
+  background-color: var(--yellow);
 }
 
 .screen-empty,
 .screen-note {
   font-size: 15px;
-  opacity: 0.7;
-  margin: 6px 0;
+  font-weight: 500;
+  opacity: 0.66;
+  margin: 16px 0 6px;
 }
 
 .tab-bar {
+  position: sticky;
+  bottom: 0;
   display: flex;
-  border-top: 3px solid var(--ink);
+  background-color: var(--canvas);
+  border-top: var(--rule-thick) solid var(--ink);
+  z-index: 6;
 }
 
 .tab {
   flex: 1 1 0;
-  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 0 14px;
   border: none;
+  border-right: var(--rule) solid var(--ink);
   background: transparent;
   color: var(--ink);
-  font-family: 'Outfit', system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   cursor: pointer;
+}
+
+.tab:last-child {
+  border-right: none;
+}
+
+.tab-mark {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  background: transparent;
+}
+
+.tab:nth-child(1) .tab-mark {
+  border-radius: 50%;
+}
+
+.tab:nth-child(3) .tab-mark {
+  width: 0;
+  height: 0;
+  border: none;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 12px solid var(--ink);
 }
 
 .tab-active {
@@ -98,29 +214,76 @@ body {
   color: var(--canvas);
 }
 
+.tab-active .tab-mark {
+  border-color: var(--canvas);
+}
+
+.tab-active:nth-child(1) .tab-mark {
+  background-color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.tab-active:nth-child(2) .tab-mark {
+  background-color: var(--red);
+}
+
+.tab-active:nth-child(3) .tab-mark {
+  border-bottom-color: var(--blue);
+}
+
 .group-title {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: 15px;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin: 18px 0 8px;
+  letter-spacing: 1.5px;
+  margin: 26px 0 12px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--ink);
 }
 
 .dial-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
+  margin-top: 18px;
 }
 
 .timer-dial {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 16px 12px;
-  border: 3px solid var(--ink);
+  gap: 12px;
+  padding: 18px 14px 16px;
+  border: var(--rule) solid var(--ink);
   background-color: var(--canvas);
+  overflow: hidden;
+}
+
+.dial-accent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.dial-red .dial-accent {
+  width: 0;
+  height: 0;
+  border-top: 30px solid var(--canvas);
+  border-left: 30px solid transparent;
+}
+
+.dial-blue .dial-accent {
+  background-color: var(--yellow);
+}
+
+.dial-yellow .dial-accent {
+  border-radius: 0 0 0 100%;
+  background-color: var(--red);
 }
 
 .dial-red {
@@ -139,18 +302,22 @@ body {
 }
 
 .dial-label {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 1px;
   text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dial-face {
   position: relative;
   width: 100%;
-  max-width: 150px;
+  max-width: 156px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -166,87 +333,201 @@ body {
 
 .dial-ring-track {
   fill: none;
-  stroke: rgba(20, 19, 15, 0.18);
-  stroke-width: 8;
+  stroke: rgba(243, 239, 230, 0.32);
+  stroke-width: 9;
 }
 
 .dial-ring-fill {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 8;
+  stroke: var(--canvas);
+  stroke-width: 9;
   stroke-linecap: butt;
   transition: stroke-dashoffset 250ms linear;
 }
 
 .dial-yellow .dial-ring-track {
-  stroke: rgba(20, 19, 15, 0.2);
+  stroke: rgba(20, 19, 15, 0.16);
+}
+
+.dial-yellow .dial-ring-fill {
+  stroke: var(--ink);
 }
 
 .dial-digits {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 30px;
-  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
 }
 
 .dial-done-mark {
   position: absolute;
-  width: 22px;
-  height: 22px;
-  bottom: 8px;
-  background-color: var(--ink);
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  bottom: 14px;
+  background-color: var(--canvas);
 }
 
 .dial-yellow .dial-done-mark {
-  background-color: var(--red);
+  background-color: var(--ink);
+}
+
+.dial-burst-ring {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: var(--rule) solid var(--canvas);
+  animation: dial-burst 700ms ease-out 3;
+  pointer-events: none;
+}
+
+.dial-yellow .dial-burst-ring {
+  border-color: var(--ink);
 }
 
 .dial-status-done .dial-digits {
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 @keyframes dial-burst {
   0% {
-    box-shadow: 0 0 0 0 var(--ink);
+    transform: scale(0.55);
+    opacity: 1;
   }
   100% {
-    box-shadow: 0 0 0 14px rgba(20, 19, 15, 0);
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes dial-flash {
+  0%,
+  100% {
+    filter: none;
+  }
+  50% {
+    filter: brightness(1.18);
   }
 }
 
 .dial-burst {
-  animation: dial-burst 700ms ease-out 3;
+  animation: dial-flash 700ms steps(1, end) 3;
 }
 
 .timer-controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   border: 2px solid currentColor;
   background: transparent;
   color: inherit;
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  padding: 6px 10px;
+  padding: 7px 11px;
   cursor: pointer;
 }
 
+.ctl-primary {
+  background-color: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+
+.dial-yellow .ctl-primary {
+  background-color: var(--ink);
+  color: var(--yellow);
+}
+
+.glyph {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+}
+
+.glyph-play {
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 11px solid currentColor;
+}
+
+.glyph-pause {
+  position: relative;
+  width: 10px;
+}
+
+.glyph-pause::before,
+.glyph-pause::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 12px;
+  background-color: currentColor;
+}
+
+.glyph-pause::before {
+  left: 1px;
+}
+
+.glyph-pause::after {
+  right: 1px;
+}
+
+.glyph-square {
+  background-color: currentColor;
+}
+
+.glyph-x {
+  position: relative;
+  width: 12px;
+}
+
+.glyph-x::before,
+.glyph-x::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  background-color: currentColor;
+}
+
+.glyph-x::before {
+  transform: rotate(45deg);
+}
+
+.glyph-x::after {
+  transform: rotate(-45deg);
+}
+
 .add-timer {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 200px;
-  border: 3px dashed var(--ink);
+  gap: 14px;
+  min-height: 216px;
+  border: var(--rule) dashed var(--ink);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -254,8 +535,8 @@ body {
 
 .add-timer-plus {
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background-color: var(--ink);
 }
@@ -269,56 +550,58 @@ body {
 
 .add-timer-plus::before {
   top: 50%;
-  left: 25%;
-  width: 50%;
+  left: 24%;
+  width: 52%;
   height: 4px;
   transform: translateY(-50%);
 }
 
 .add-timer-plus::after {
   left: 50%;
-  top: 25%;
-  height: 50%;
+  top: 24%;
+  height: 52%;
   width: 4px;
   transform: translateX(-50%);
 }
 
 .add-timer-text {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 }
 
 .add-timer-sheet {
-  margin-top: 18px;
-  padding: 16px;
-  border: 3px solid var(--ink);
+  margin-top: 20px;
+  padding: 18px;
+  border: var(--rule) solid var(--ink);
+  border-left: var(--rule-thick) solid var(--blue);
   background-color: var(--canvas);
 }
 
 .sheet-title {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 20px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-bottom: 10px;
+  gap: 5px;
+  margin-bottom: 12px;
 }
 
 .field-label {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  opacity: 0.78;
 }
 
 .name-input,
@@ -327,24 +610,55 @@ body {
 .interval-work,
 .interval-rest,
 .interval-rounds {
-  border: 2px solid var(--ink);
+  width: 100%;
+  border: var(--rule) solid var(--ink);
   background-color: var(--canvas);
   color: var(--ink);
-  font-family: 'Outfit', system-ui, sans-serif;
-  font-size: 16px;
-  padding: 8px 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+  padding: 9px 12px;
+}
+
+.name-input {
+  font-family: var(--font-ui);
+  font-size: 17px;
+}
+
+.minutes-input,
+.seconds-input,
+.interval-work,
+.interval-rest,
+.interval-rounds {
+  -moz-appearance: textfield;
+}
+
+.minutes-input::-webkit-outer-spin-button,
+.minutes-input::-webkit-inner-spin-button,
+.seconds-input::-webkit-outer-spin-button,
+.seconds-input::-webkit-inner-spin-button,
+.interval-work::-webkit-outer-spin-button,
+.interval-work::-webkit-inner-spin-button,
+.interval-rest::-webkit-outer-spin-button,
+.interval-rest::-webkit-inner-spin-button,
+.interval-rounds::-webkit-outer-spin-button,
+.interval-rounds::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .duration-input {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
 .sheet-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 12px;
+  margin-top: 10px;
 }
 
 .sheet-confirm,
@@ -352,13 +666,13 @@ body {
 .interval-start,
 .plus-button,
 .restore-button {
-  border: 3px solid var(--ink);
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
+  border: var(--rule) solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: 14px;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 10px 14px;
+  letter-spacing: 1.5px;
+  padding: 11px 16px;
   cursor: pointer;
 }
 
@@ -369,6 +683,12 @@ body {
   color: var(--canvas);
 }
 
+.sheet-confirm {
+  flex: 1 1 auto;
+  background-color: var(--red);
+  border-color: var(--ink);
+}
+
 .sheet-cancel,
 .restore-button {
   background-color: var(--canvas);
@@ -376,20 +696,40 @@ body {
 }
 
 .preset-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 12px;
 }
 
 .preset-chip {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
-  border: 3px solid var(--ink);
-  padding: 10px 14px;
+  gap: 3px;
+  border: var(--rule) solid var(--ink);
+  padding: 14px 14px 16px;
   cursor: pointer;
-  min-width: 92px;
+  overflow: hidden;
+}
+
+.preset-chip::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: var(--rule) solid currentColor;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.preset-chip-label,
+.preset-chip-time {
+  position: relative;
+  z-index: 1;
 }
 
 .preset-red {
@@ -408,16 +748,22 @@ body {
 }
 
 .preset-chip-label {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: 15px;
+  line-height: 1.05;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.3px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 .preset-chip-time {
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .interval-builder {
@@ -425,20 +771,26 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   align-items: end;
+  padding: 16px;
+  border: var(--rule) solid var(--ink);
+  background-color: var(--canvas);
 }
 
 .interval-start {
   grid-column: 1 / -1;
+  background-color: var(--ink);
+  color: var(--canvas);
 }
 
 .round-indicator {
-  margin-top: 14px;
+  margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  border: 3px solid var(--ink);
-  padding: 12px 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: var(--rule) solid var(--ink);
+  padding: 14px 16px;
 }
 
 .round-work {
@@ -458,50 +810,87 @@ body {
 }
 
 .round-phase {
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 20px;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
+.round-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.round-pip {
+  width: 11px;
+  height: 11px;
+  border: 2px solid currentColor;
+  opacity: 0.5;
+}
+
+.round-pip-on {
+  background-color: currentColor;
+  opacity: 1;
+}
+
 .round-count {
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 14px;
-  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .panel {
-  border: 3px solid var(--ink);
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  border: var(--rule) solid var(--ink);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  background-color: var(--canvas);
+}
+
+.panel-plus {
+  border-left: var(--rule-thick) solid var(--red);
 }
 
 .panel-heading {
   display: block;
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 16px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .panel-body {
   font-size: 14px;
-  margin: 4px 0;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 5px 0;
+  opacity: 0.82;
 }
 
 .setting-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 8px 0;
+  gap: 12px;
+  padding: 12px 0;
   border-bottom: 2px solid var(--paperline);
+}
+
+.setting-row:first-child {
+  padding-top: 0;
 }
 
 .setting-row:last-child {
   border-bottom: none;
+  padding-bottom: 0;
 }
 
 .setting-label {
@@ -510,47 +899,78 @@ body {
 }
 
 .switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border: 3px solid var(--ink);
+  justify-content: flex-start;
+  width: 64px;
+  height: 30px;
+  border: var(--rule) solid var(--ink);
   background-color: var(--canvas);
   color: var(--ink);
-  font-family: 'Outfit', system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 4px 10px;
   cursor: pointer;
+  padding: 0;
+  overflow: hidden;
 }
 
 .switch-on {
   background-color: var(--blue);
-  color: var(--canvas);
+  justify-content: flex-end;
 }
 
 .switch-knob {
-  width: 14px;
-  height: 14px;
-  background-color: currentColor;
+  width: 22px;
+  height: 100%;
+  background-color: var(--ink);
+  flex: 0 0 auto;
+}
+
+.switch-on .switch-knob {
+  background-color: var(--canvas);
+}
+
+.switch-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .plus-active {
-  display: inline-block;
-  font-family: 'League Spartan', system-ui, sans-serif;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  border: 3px solid var(--ink);
-  padding: 8px 14px;
+  letter-spacing: 1.5px;
+  background-color: var(--yellow);
+  color: var(--ink);
+  border: var(--rule) solid var(--ink);
+  padding: 9px 15px;
+}
+
+@media (max-width: 360px) {
+  .dial-grid {
+    grid-template-columns: 1fr;
+  }
+  .app-name {
+    font-size: 30px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dial-ring-fill {
     transition: none;
   }
-  .dial-burst {
+  .dial-burst,
+  .dial-burst-ring {
     animation: none;
   }
 }

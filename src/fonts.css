@@ -1,0 +1,20 @@
+@font-face {
+  font-family: 'League Spartan';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/leaguespartan.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/outfit.woff2') format('woff2');
+}
+
+:root {
+  --font-display: 'League Spartan', system-ui, sans-serif;
+  --font-ui: 'Outfit', system-ui, sans-serif;
+}

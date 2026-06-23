@@ -63,6 +63,7 @@ export default function Dial({ timer, now, onAction }: DialProps) {
 
   return (
     <article className={dialClass.join(' ')} data-status={status} aria-label={timer.label}>
+      <span className="dial-accent" aria-hidden="true" />
       <span className="dial-label">{timer.label}</span>
       <div className="dial-face">
         <svg className="dial-ring" viewBox="0 0 120 120" role="img" aria-hidden="true">
@@ -79,43 +80,48 @@ export default function Dial({ timer, now, onAction }: DialProps) {
         </svg>
         <span className="dial-digits">{digits}</span>
         {done ? <span className="dial-done-mark" aria-hidden="true" /> : null}
+        {done && !reduced ? <span className="dial-burst-ring" aria-hidden="true" /> : null}
       </div>
       <div className="timer-controls">
         {done ? (
           <button
             type="button"
-            className="ctl ctl-reset"
+            className="ctl ctl-primary ctl-reset"
             aria-label={'Dismiss ' + timer.label}
             onClick={() => onAction('reset', timer.id)}
           >
-            Done
+            <span className="glyph glyph-square" aria-hidden="true" />
+            <span className="ctl-text">Done</span>
           </button>
         ) : running ? (
           <button
             type="button"
-            className="ctl ctl-pause"
+            className="ctl ctl-primary ctl-pause"
             aria-label={'Pause ' + timer.label}
             onClick={() => onAction('pause', timer.id)}
           >
-            Pause
+            <span className="glyph glyph-pause" aria-hidden="true" />
+            <span className="ctl-text">Pause</span>
           </button>
         ) : status === 'paused' ? (
           <button
             type="button"
-            className="ctl ctl-start"
+            className="ctl ctl-primary ctl-start"
             aria-label={'Resume ' + timer.label}
             onClick={() => onAction('resume', timer.id)}
           >
-            Resume
+            <span className="glyph glyph-play" aria-hidden="true" />
+            <span className="ctl-text">Resume</span>
           </button>
         ) : (
           <button
             type="button"
-            className="ctl ctl-start"
+            className="ctl ctl-primary ctl-start"
             aria-label={'Start ' + timer.label}
             onClick={() => onAction('start', timer.id)}
           >
-            Start
+            <span className="glyph glyph-play" aria-hidden="true" />
+            <span className="ctl-text">Start</span>
           </button>
         )}
         <button
@@ -124,7 +130,8 @@ export default function Dial({ timer, now, onAction }: DialProps) {
           aria-label={'Reset ' + timer.label}
           onClick={() => onAction('reset', timer.id)}
         >
-          Reset
+          <span className="glyph glyph-square" aria-hidden="true" />
+          <span className="ctl-text">Reset</span>
         </button>
         <button
           type="button"
@@ -132,7 +139,8 @@ export default function Dial({ timer, now, onAction }: DialProps) {
           aria-label={'Remove ' + timer.label}
           onClick={() => onAction('remove', timer.id)}
         >
-          Remove
+          <span className="glyph glyph-x" aria-hidden="true" />
+          <span className="ctl-text">Remove</span>
         </button>
       </div>
     </article>

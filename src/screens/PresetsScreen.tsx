@@ -177,6 +177,14 @@ export default function PresetsScreen({ presetsState, timersState, now }: Preset
       {segment ? (
         <div className={'round-indicator round-' + segment.phase} data-phase={segment.phase}>
           <span className="round-phase">{phaseLabel(segment.phase)}</span>
+          <span className="round-pips" aria-hidden="true">
+            {Array.from({ length: rounds }, (_, index) => (
+              <span
+                key={index}
+                className={index < segment.round ? 'round-pip round-pip-on' : 'round-pip'}
+              />
+            ))}
+          </span>
           <span className="round-count">
             {INTERVAL_ROUND_PREFIX} {String(segment.round)} / {String(rounds)}
           </span>
