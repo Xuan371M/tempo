@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Dial, { type DialAction } from '../components/Dial'
 import type { TimersState } from '../state/useTimers'
+import { primeAudio } from '../effects/audio'
 import {
   ADD_TIMER_CANCEL,
   ADD_TIMER_CONFIRM,
@@ -36,6 +37,9 @@ export default function TimersScreen({ timersState, now }: TimersScreenProps) {
   const [name, setName] = useState('')
 
   function handleAction(action: DialAction, id: string) {
+    if (action === 'start' || action === 'resume') {
+      primeAudio()
+    }
     if (action === 'start') {
       timersState.startTimer(id)
     } else if (action === 'pause') {
@@ -55,6 +59,7 @@ export default function TimersScreen({ timersState, now }: TimersScreenProps) {
       return
     }
     const label = name.trim().length > 0 ? name.trim() : 'Timer'
+    primeAudio()
     const timer = timersState.addTimer({ label, durationMs })
     timersState.startTimer(timer.id)
     setOpen(false)

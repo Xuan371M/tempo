@@ -5,6 +5,7 @@ import { presetsByCategory, type Preset } from '../logic/presets'
 import { buildSequence, currentSegment, type IntervalSequence } from '../logic/intervals'
 import { remainingFor } from '../logic/timer'
 import { formatDurationLabel } from '../logic/format'
+import { primeAudio } from '../effects/audio'
 import {
   INTERVAL_REST_LABEL,
   INTERVAL_ROUNDS_LABEL,
@@ -65,6 +66,7 @@ export default function PresetsScreen({ presetsState, timersState, now }: Preset
   const focus = useMemo(() => presetsByCategory(presetsState.presets, 'focus'), [presetsState.presets])
 
   function startPreset(preset: Preset) {
+    primeAudio()
     const timer = timersState.addTimer({
       label: preset.label,
       durationMs: preset.durationMs,

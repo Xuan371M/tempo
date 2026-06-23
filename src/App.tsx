@@ -9,6 +9,7 @@ import { useNow } from './state/useNow'
 import { useTimers } from './state/useTimers'
 import { usePresets } from './state/usePresets'
 import { useSettings } from './state/useSettings'
+import { useAlarms } from './state/useAlarms'
 
 type Tab = 'timers' | 'presets' | 'settings'
 
@@ -25,6 +26,8 @@ export default function App() {
   const timersState = useTimers({ now: nowFn })
   const presetsState = usePresets()
   const settingsState = useSettings()
+
+  useAlarms(timersState, settingsState.settings, now)
 
   return (
     <div className="app">
